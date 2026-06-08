@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+*.log
+
+# AI / local tooling
+.cursor/
+.gitnexus/
+.claude/
+
+# Node / Vite
+node_modules/
+dist/
+build/
+.next/
+coverage/
+*.tsbuildinfo
