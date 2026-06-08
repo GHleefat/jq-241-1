@@ -28,15 +28,7 @@ export default function TempHumidityChart({
     if (!ctx) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const resize = () => {
-      const w = canvas.clientWidth;
-      canvas.width = w * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
-      draw();
-    };
-    resize();
-    window.addEventListener("resize", resize);
+    let chartWidth = canvas.clientWidth;
 
     const draw = () => {
       const w = canvas.clientWidth;
@@ -85,6 +77,16 @@ export default function TempHumidityChart({
       ctx.fillStyle = color;
       ctx.fill();
     };
+
+    const resize = () => {
+      chartWidth = canvas.clientWidth;
+      canvas.width = chartWidth * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+      draw();
+    };
+    resize();
+    window.addEventListener("resize", resize);
     draw();
 
     return () => window.removeEventListener("resize", resize);
